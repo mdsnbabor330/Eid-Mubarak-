@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF3D0;
+    --deep: #0B1A2E;
+    --teal: #1A4A5A;
+    --teal-light: #2E7A8A;
+    --cream: #FAF3E0;
+    --ruby: #8B1A2A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Lato', sans-serif;
+    color: var(--cream);
+    position: relative;
+  }
+
+  /* Stars */
+  .stars {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to   { opacity: 1;   transform: scale(1.3); }
+  }
+
+  /* Geometric border frame */
+  .frame {
+    position: fixed; inset: 16px;
+    border: 1px solid rgba(201,168,76,0.3);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .frame::before, .frame::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .frame::after { inset: 12px; border-color: rgba(201,168,76,0.07); }
+
+  /* Corner ornaments */
+  .corner {
+    position: fixed;
+    width: 60px; height: 60px;
+    z-index: 11;
+    pointer-events: none;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner--tl { top: 16px; left: 16px; }
+  .corner--tr { top: 16px; right: 16px; transform: scaleX(-1); }
+  .corner--bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .corner--br { bottom: 16px; right: 16px; transform: scale(-1); }
+
+  /* Main layout */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    gap: 0;
+    width: 100%;
+  }
+
+  /* Moon & Mosque silhouette */
+  .sky-art {
+    position: relative;
+    width: 340px;
+    max-width: 90vw;
+    height: 200px;
+    margin: 0 auto 32px;
+    display: block;
+    animation: fadeDown 1.4s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Arabic calligraphy header */
+  .arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: var(--gold-light);
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 40px rgba(201,168,76,0.4), 0 2px 8px rgba(0,0,0,0.6);
+    animation: glow 1.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.3s;
+    margin-bottom: 4px;
+  }
+
+  /* Main title */
+  .title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 40%, #fff6c8 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+    animation: glow 1.6s ease forwards;
+    opacity: 0;
+    animation-delay: 0.5s;
+    letter-spacing: 0.06em;
+  }
+  @keyframes glow {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: min(500px, 80vw);
+    margin: 28px auto;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+    animation-delay: 0.7s;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-star {
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Blessing text */
+  .blessing {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    text-align: center;
+    color: rgba(253,243,208,0.9);
+    max-width: 560px;
+    line-height: 1.9;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+    animation-delay: 0.9s;
+    letter-spacing: 0.01em;
+  }
+
+  /* Lantern row */
+  .lanterns {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 60px);
+    margin: 36px auto 28px;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+    animation-delay: 1.1s;
+  }
+  .lantern {
+    animation: sway 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  .lantern:nth-child(2) { animation-delay: 0.5s; }
+  .lantern:nth-child(3) { animation-delay: 1s; }
+  @keyframes sway {
+    0%,100% { transform: rotate(-5deg); }
+    50%      { transform: rotate(5deg); }
+  }
+
+  /* Sub message */
+  .submsg {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.7);
+    text-align: center;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+    animation-delay: 1.3s;
+    margin-top: 8px;
+  }
+
+  /* Floating particles */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise var(--dur2) ease-in-out infinite;
+    animation-delay: var(--del);
+  }
+  @keyframes rise {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+  }
+
+  /* Mosque arch footer text */
+  .footer-text {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: rgba(201,168,76,0.45);
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-top: 28px;
+    animation: fadeUp 1.4s ease forwards;
+    opacity: 0;
+    animation-delay: 1.5s;
+  }
+
+  /* Glow pulse behind title */
+  .glow-orb {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; }
+    50%      { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Decorative frame -->
+<div class="frame"></div>
+
+<!-- Corner ornaments -->
+<div class="corner corner--tl">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 2 L28 2 L28 8 L8 8 L8 28 L2 28 Z" fill="rgba(201,168,76,0.6)"/>
+    <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="rgba(201,168,76,0.9)"/>
+    <circle cx="18" cy="18" r="3" fill="rgba(201,168,76,0.5)"/>
+    <path d="M18 8 L22 18 L18 14 L14 18 Z" fill="rgba(240,208,128,0.7)"/>
+  </svg>
+</div>
+<div class="corner corner--tr">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 2 L28 2 L28 8 L8 8 L8 28 L2 28 Z" fill="rgba(201,168,76,0.6)"/>
+    <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="rgba(201,168,76,0.9)"/>
+    <circle cx="18" cy="18" r="3" fill="rgba(201,168,76,0.5)"/>
+    <path d="M18 8 L22 18 L18 14 L14 18 Z" fill="rgba(240,208,128,0.7)"/>
+  </svg>
+</div>
+<div class="corner corner--bl">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 2 L28 2 L28 8 L8 8 L8 28 L2 28 Z" fill="rgba(201,168,76,0.6)"/>
+    <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="rgba(201,168,76,0.9)"/>
+    <circle cx="18" cy="18" r="3" fill="rgba(201,168,76,0.5)"/>
+  </svg>
+</div>
+<div class="corner corner--br">
+  <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 2 L28 2 L28 8 L8 8 L8 28 L2 28 Z" fill="rgba(201,168,76,0.6)"/>
+    <path d="M2 2 L14 2 L14 5 L5 5 L5 14 L2 14 Z" fill="rgba(201,168,76,0.9)"/>
+    <circle cx="18" cy="18" r="3" fill="rgba(201,168,76,0.5)"/>
+  </svg>
+</div>
+
+<div class="glow-orb"></div>
+
+<main class="page">
+
+  <!-- Sky art: Moon + Mosque -->
+  <div class="sky-art">
+    <svg viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <!-- Moon glow halo -->
+      <circle cx="270" cy="55" r="48" fill="rgba(201,168,76,0.08)"/>
+      <circle cx="270" cy="55" r="36" fill="rgba(201,168,76,0.1)"/>
+      <!-- Moon crescent -->
+      <circle cx="270" cy="55" r="28" fill="#C9A84C"/>
+      <circle cx="284" cy="47" r="22" fill="#0B1A2E"/>
+      <!-- Star near moon -->
+      <polygon points="250,36 252,42 258,42 253,46 255,52 250,48 245,52 247,46 242,42 248,42" fill="#F0D080"/>
+
+      <!-- Mosque silhouette -->
+      <!-- Main dome -->
+      <ellipse cx="170" cy="115" rx="42" ry="30" fill="#1A4A5A"/>
+      <rect x="128" y="115" width="84" height="55" fill="#1A4A5A"/>
+      <!-- Side domes -->
+      <ellipse cx="104" cy="125" rx="24" ry="17" fill="#162F3C"/>
+      <rect x="80" y="125" width="48" height="45" fill="#162F3C"/>
+      <ellipse cx="236" cy="125" rx="24" ry="17" fill="#162F3C"/>
+      <rect x="212" y="125" width="48" height="45" fill="#162F3C"/>
+      <!-- Minarets -->
+      <rect x="62" y="80" width="12" height="90" fill="#0F2233"/>
+      <ellipse cx="68" cy="80" rx="6" ry="10" fill="#1A4A5A"/>
+      <polygon points="68,62 72,80 64,80" fill="#C9A84C"/>
+      <rect x="264" y="80" width="12" height="90" fill="#0F2233"/>
+      <ellipse cx="270" cy="80" rx="6" ry="10" fill="#1A4A5A"/>
+      <polygon points="270,62 274,80 266,80" fill="#C9A84C"/>
+      <!-- Dome finial -->
+      <polygon points="170,87 173,100 167,100" fill="#C9A84C"/>
+      <!-- Windows glow -->
+      <rect x="156" y="130" width="12" height="16" rx="6" fill="rgba(240,208,128,0.35)"/>
+      <rect x="172" y="130" width="12" height="16" rx="6" fill="rgba(240,208,128,0.35)"/>
+      <!-- Ground line -->
+      <rect x="0" y="170" width="340" height="30" fill="#0B1A2E"/>
+      <line x1="0" y1="170" x2="340" y2="170" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <!-- Reflection shimmer -->
+      <line x1="130" y1="175" x2="210" y2="175" stroke="rgba(201,168,76,0.15)" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Arabic text -->
+  <div class="arabic">عيد مبارك</div>
+
+  <!-- English title -->
+  <div class="title">Eid Mubarak</div>
+
+  <!-- Ornamental divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-star">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Blessing text -->
+  <p class="blessing">
+    May this blessed Eid fill your heart with joy,<br>
+    your home with warmth, and your life with peace.<br>
+    <em>تقبل الله منا ومنكم</em>
+  </p>
+
+  <!-- Lanterns -->
+  <div class="lanterns">
+    <!-- Lantern 1 - Ruby -->
+    <svg class="lantern" width="44" height="80" viewBox="0 0 44 80">
+      <line x1="22" y1="0" x2="22" y2="8" stroke="#C9A84C" stroke-width="1.5"/>
+      <ellipse cx="22" cy="12" rx="8" ry="4" fill="#8B1A2A"/>
+      <rect x="14" y="12" width="16" height="44" rx="8" fill="#8B1A2A"/>
+      <rect x="16" y="16" width="12" height="36" rx="6" fill="rgba(255,120,80,0.25)"/>
+      <line x1="18" y1="14" x2="18" y2="56" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+      <line x1="22" y1="14" x2="22" y2="56" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+      <line x1="26" y1="14" x2="26" y2="56" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+      <ellipse cx="22" cy="56" rx="8" ry="4" fill="#8B1A2A"/>
+      <line x1="18" y1="60" x2="16" y2="68" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="22" y1="60" x2="22" y2="70" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="26" y1="60" x2="28" y2="68" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="22" cy="34" r="5" fill="rgba(255,160,60,0.5)"/>
+    </svg>
+    <!-- Lantern 2 - Teal -->
+    <svg class="lantern" width="52" height="90" viewBox="0 0 52 90">
+      <line x1="26" y1="0" x2="26" y2="9" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="26" cy="13" rx="10" ry="5" fill="#1A4A5A"/>
+      <rect x="16" y="13" width="20" height="52" rx="10" fill="#1A4A5A"/>
+      <rect x="18" y="18" width="16" height="42" rx="8" fill="rgba(100,220,200,0.15)"/>
+      <line x1="20" y1="15" x2="20" y2="65" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+      <line x1="26" y1="15" x2="26" y2="65" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+      <line x1="32" y1="15" x2="32" y2="65" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+      <!-- diamond pattern -->
+      <path d="M20 30 L26 24 L32 30 L26 36 Z" fill="rgba(201,168,76,0.4)" stroke="#C9A84C" stroke-width="0.5"/>
+      <path d="M20 44 L26 38 L32 44 L26 50 Z" fill="rgba(201,168,76,0.4)" stroke="#C9A84C" stroke-width="0.5"/>
+      <ellipse cx="26" cy="65" rx="10" ry="5" fill="#1A4A5A"/>
+      <line x1="22" y1="70" x2="20" y2="80" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="26" y1="70" x2="26" y2="82" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="30" y1="70" x2="32" y2="80" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="26" cy="40" r="7" fill="rgba(200,230,220,0.3)"/>
+    </svg>
+    <!-- Lantern 3 - Gold -->
+    <svg class="lantern" width="44" height="80" viewBox="0 0 44 80">
+      <line x1="22" y1="0" x2="22" y2="8" stroke="#C9A84C" stroke-width="1.5"/>
+      <ellipse cx="22" cy="12" rx="8" ry="4" fill="#7A5A10"/>
+      <rect x="14" y="12" width="16" height="44" rx="8" fill="#7A5A10"/>
+      <rect x="16" y="16" width="12" height="36" rx="6" fill="rgba(255,220,80,0.2)"/>
+      <line x1="18" y1="14" x2="18" y2="56" stroke="rgba(240,208,128,0.5)" stroke-width="1"/>
+      <line x1="22" y1="14" x2="22" y2="56" stroke="rgba(240,208,128,0.5)" stroke-width="1"/>
+      <line x1="26" y1="14" x2="26" y2="56" stroke="rgba(240,208,128,0.5)" stroke-width="1"/>
+      <ellipse cx="22" cy="56" rx="8" ry="4" fill="#7A5A10"/>
+      <line x1="18" y1="60" x2="16" y2="68" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="22" y1="60" x2="22" y2="70" stroke="#C9A84C" stroke-width="1"/>
+      <line x1="26" y1="60" x2="28" y2="68" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="22" cy="34" r="5" fill="rgba(255,240,120,0.5)"/>
+    </svg>
+  </div>
+
+  <p class="submsg">May Allah accept our prayers &amp; yours</p>
+
+  <p class="footer-text">✦ &nbsp; Wishing you a joyous and blessed celebration &nbsp; ✦</p>
+
+</main>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 130; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --dur:${1.5 + Math.random()*3}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Generate particles
+  const pEl = document.getElementById('particles');
+  const colors = ['#C9A84C','#F0D080','#fff6c8','rgba(201,168,76,0.6)'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --dur2:${5 + Math.random()*8}s;
+      --del:${Math.random()*8}s;
+    `;
+    pEl.appendChild(p);
+  }
+</script>
+</body>
+</html>
